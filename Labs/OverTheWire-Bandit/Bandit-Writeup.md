@@ -617,3 +617,862 @@ base64 -d data.txt
 - `base64 -d` يساعد في فك ترميز المحتوى الذي قد يظهر في السجلات أو غيرها من الأدلة الرقمية.
 
 كان إكمال المستويات من 0 إلى 10 بداية جيدة بالنسبة لي. والأهم أنني أصبحت أكثر ارتياحًا في التعامل مع Terminal، وصرت أفهم وظيفة الأوامر التي أستخدمها بدلًا من تنفيذها دون معرفة طريقة عملها.
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Level 11 → 12 — ROT13
+
+## Level Goal
+
+The password for the next level is stored in the file `data.txt`. All lowercase and uppercase letters have been rotated by 13 positions.
+
+The goal is to reverse this transformation using ROT13 and retrieve the password.
+
+### 1. Understanding ROT13
+
+ROT13 is a simple letter substitution technique. Each letter is replaced with the letter 13 positions ahead in the English alphabet.
+
+Examples:
+
+- A → N
+- B → O
+- C → P
+- M → Z
+- N → A
+- O → B
+- Z → M
+
+ROT13 works in both directions. Applying it twice returns the original text.
+
+### 2. Reading the File
+
+The file containing the encoded text was `data.txt`.
+
+I used `cat` to display its contents and `tr` to translate the characters.
+
+```bash
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+```
+
+Command explanation:
+
+- `cat data.txt`: Displays the contents of the file.
+- `|`: Pipe operator. Sends the output of the first command to the next command.
+- `tr`: Short for translate. It replaces characters with other characters.
+- `A-Za-z`: Represents all uppercase and lowercase English letters.
+- `N-ZA-Mn-za-m`: Defines the replacement character sequence for ROT13.
+
+The hyphen (`-`) represents a character range.
+
+For example:
+
+- `A-Z`: All uppercase letters from A to Z.
+- `N-Z`: Letters from N to Z.
+- `A-M`: Letters from A to M.
+- `a-z`: All lowercase letters from a to z.
+
+The first character set is mapped position by position to the second character set.
+
+### 3. Retrieving the Password
+
+The command translated the encoded text and displayed the original content.
+
+
+### What I Learned
+
+- ROT13: A letter substitution technique that shifts each letter by 13 positions.
+- `tr`: A Linux command used to translate or replace characters.
+- Pipe (`|`): Passes the output of one command as input to another.
+- Character Ranges: Using ranges such as `A-Z` and `a-z` to represent character sets.
+- ROT13 is reversible by applying the same transformation again.
+
+---
+
+# المستوى 11 → 12 — ROT13
+
+## هدف المستوى
+
+كلمة مرور المستوى التالي موجودة داخل الملف `data.txt`. تم تدوير جميع الأحرف الإنجليزية الكبيرة والصغيرة بمقدار 13 مرتبة.
+
+الهدف هو عكس هذا التحويل باستخدام تقنية ROT13 واستخراج كلمة المرور.
+
+### 1. فهم ROT13
+
+ROT13 هي تقنية بسيطة لاستبدال الأحرف. يتم استبدال كل حرف بالحرف الذي يبعد عنه 13 مرتبة في الأبجدية الإنجليزية.
+
+أمثلة:
+
+- A تتحول إلى N.
+- B تتحول إلى O.
+- C تتحول إلى P.
+- M تتحول إلى Z.
+- N تتحول إلى A.
+- O تتحول إلى B.
+- Z تتحول إلى M.
+
+تعمل ROT13 في الاتجاهين؛ فتطبيقها مرتين يعيد النص الأصلي.
+
+### 2. قراءة الملف
+
+كان الملف الذي يحتوي على النص المشفر هو `data.txt`.
+
+استخدمت الأمر `cat` لعرض محتوياته، والأمر `tr` لتحويل الأحرف.
+
+```bash
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+```
+
+شرح الأمر:
+
+- `cat data.txt`: يعرض محتويات الملف.
+- `|`: يسمى Pipe، وينقل مخرجات الأمر الأول إلى الأمر التالي.
+- `tr`: اختصار Translate، ويستخدم لاستبدال الأحرف بأحرف أخرى.
+- `A-Za-z`: يمثل جميع الأحرف الإنجليزية الكبيرة والصغيرة.
+- `N-ZA-Mn-za-m`: يحدد ترتيب الأحرف البديلة المستخدمة في ROT13.
+
+الشرطة (`-`) تعني نطاقًا متتابعًا من الأحرف.
+
+أمثلة:
+
+- `A-Z`: جميع الأحرف الكبيرة من A إلى Z.
+- `N-Z`: الأحرف من N إلى Z.
+- `A-M`: الأحرف من A إلى M.
+- `a-z`: جميع الأحرف الصغيرة من a إلى z.
+
+يتم استبدال كل حرف في المجموعة الأولى بالحرف المقابل له في المجموعة الثانية حسب ترتيبه.
+
+### 3. استخراج كلمة المرور
+
+قام الأمر بتحويل النص المشفر وعرض محتواه الأصلي.
+
+
+
+### ماذا تعلمت؟
+
+- ROT13: تقنية لاستبدال الأحرف عن طريق تدويرها 13 مرتبة.
+- `tr`: أمر في Linux يستخدم لتحويل الأحرف أو استبدالها.
+- Pipe (`|`): ينقل مخرجات أمر لتكون مدخلات لأمر آخر.
+- Character Ranges: استخدام نطاقات مثل `A-Z` و`a-z` لتمثيل مجموعات الأحرف.
+- يمكن عكس ROT13 بتطبيق التحويل نفسه مرة أخرى.
+
+---
+
+# Level 12 → 13 — Working with Hexdumps and Compressed Files
+
+## Level Goal
+
+The password for the next level is stored in `data.txt`, which is a Hexdump of a file that has been repeatedly compressed using different formats.
+
+The goal is to reverse the Hexdump, identify each compression format, and extract the data until reaching the password.
+
+### 1. Preparing a Temporary Working Directory
+
+I first checked the files in the home directory:
+
+```bash
+ls -la
+```
+
+The file `data.txt` was owned by `bandit13` and belonged to the `bandit12` group.
+
+I tried creating an output file in the home directory, but received a `Permission denied` error.
+
+I checked the directory permissions:
+
+```bash
+ls -ld
+```
+
+The directory was owned by `root`, and the current user did not have write permission.
+
+I moved to `/tmp`:
+
+```bash
+cd /tmp
+```
+
+Then created a temporary directory:
+
+```bash
+mktemp -d
+```
+
+The command generated this directory:
+
+```text
+/tmp/tmp.OzMysOnGSb
+```
+
+I copied the original file into it:
+
+```bash
+cp ~/data.txt /tmp/tmp.OzMysOnGSb/
+```
+
+Then entered the temporary directory:
+
+```bash
+cd /tmp/tmp.OzMysOnGSb
+```
+
+This allowed me to work on a copy without modifying the original file.
+
+### 2. Reversing the Hexdump
+
+I checked the file type:
+
+```bash
+file data.txt
+```
+
+The result was:
+
+```text
+data.txt: ASCII text
+```
+
+The file contained a Hexdump rather than the original binary data.
+
+I used `xxd` to reverse the Hexdump:
+
+```bash
+xxd -r data.txt data.bin
+```
+
+- `xxd`: A tool for viewing and converting hexadecimal data.
+- `-r`: Reverses a Hexdump back into its original binary data.
+- `data.txt`: The input file.
+- `data.bin`: The output file.
+
+I checked the resulting file:
+
+```bash
+file data.bin
+```
+
+The output identified it as Gzip-compressed data.
+
+### 3. First Gzip Layer
+
+I initially tried:
+
+```bash
+gzip -d data.bin
+```
+
+However, the command returned:
+
+```text
+gzip: data.bin: unknown suffix -- ignored
+```
+
+I used the `-S` option to specify the existing suffix:
+
+```bash
+gzip -d -S .bin data.bin
+```
+
+- `-d`: Decompresses the file.
+- `-S .bin`: Specifies the suffix used by the input file.
+
+The resulting file was named `data`.
+
+I checked its type:
+
+```bash
+file data
+```
+
+The result showed Bzip2-compressed data.
+
+### 4. First Bzip2 Layer
+
+I initially tried using the `-S` option with Bzip2:
+
+```bash
+bzip2 -d -S . data
+```
+
+However, Bzip2 does not support this option.
+
+Instead, I used:
+
+```bash
+bzip2 -dc data > data2
+```
+
+- `-d`: Decompresses the data.
+- `-c`: Sends the decompressed output to Standard Output.
+- `>`: Redirects the output into a file.
+- `data2`: The output filename.
+
+I checked the resulting file:
+
+```bash
+file data2
+```
+
+It was identified as Gzip-compressed data.
+
+### 5. Second Gzip Layer
+
+I decompressed the file and saved the output under a new name:
+
+```bash
+gzip -dc data2 > data3
+```
+
+Then checked its type:
+
+```bash
+file data3
+```
+
+The result was:
+
+```text
+data3: POSIX tar archive (GNU)
+```
+
+This introduced another format: TAR.
+
+### 6. First TAR Archive
+
+I extracted the archive:
+
+```bash
+tar -xf data3
+```
+
+- `tar`: The archive management utility.
+- `-x`: Extracts files from an archive.
+- `-f`: Specifies the archive filename.
+
+I listed the files:
+
+```bash
+ls -l
+```
+
+A new file appeared:
+
+```text
+data5.bin
+```
+
+I checked it:
+
+```bash
+file data5.bin
+```
+
+It was another TAR archive.
+
+### 7. Second TAR Archive
+
+I extracted the second archive:
+
+```bash
+tar -xf data5.bin
+```
+
+Then used:
+
+```bash
+ls -lt
+```
+
+The `-t` option sorts files by modification time, showing the most recently modified files first.
+
+A new file appeared:
+
+```text
+data6.bin
+```
+
+### 8. Second Bzip2 Layer
+
+I identified the file:
+
+```bash
+file data6.bin
+```
+
+The result showed Bzip2-compressed data.
+
+I decompressed it:
+
+```bash
+bzip2 -dc data6.bin > data7
+```
+
+Then checked the output:
+
+```bash
+file data7
+```
+
+The result identified another TAR archive.
+
+### 9. Third TAR Archive
+
+I extracted it:
+
+```bash
+tar -xf data7
+```
+
+Then listed the files:
+
+```bash
+ls -lt
+```
+
+A new file appeared:
+
+```text
+data8.bin
+```
+
+### 10. Third Gzip Layer
+
+I checked the new file:
+
+```bash
+file data8.bin
+```
+
+It was identified as Gzip-compressed data.
+
+I decompressed it:
+
+```bash
+gzip -dc data8.bin > data9
+```
+
+Then checked the resulting file:
+
+```bash
+file data9
+```
+
+The output was:
+
+```text
+data9: ASCII text
+```
+
+This indicated that the repeated compression layers had been removed.
+
+### 11. Retrieving the Password
+
+Finally, I displayed the contents:
+
+```bash
+cat data9
+```
+
+The output contained the password for the next level:
+
+```text
+qQYQiHOBPR8zR61qxYqX45quvihF2uzk
+```
+
+This password was used to connect to `bandit13`.
+
+### Compression and Extraction Sequence
+
+The following sequence summarizes the transformations performed:
+
+- `data.txt`: Hexdump — reversed using `xxd -r`.
+- `data.bin`: Gzip — decompressed using `gzip`.
+- `data`: Bzip2 — decompressed using `bzip2`.
+- `data2`: Gzip — decompressed using `gzip`.
+- `data3`: TAR — extracted using `tar`.
+- `data5.bin`: TAR — extracted using `tar`.
+- `data6.bin`: Bzip2 — decompressed using `bzip2`.
+- `data7`: TAR — extracted using `tar`.
+- `data8.bin`: Gzip — decompressed using `gzip`.
+- `data9`: ASCII text — displayed using `cat`.
+
+### What I Learned
+
+- Hexdump: A text representation of binary data.
+- Binary Files: Data that is not necessarily readable as ordinary text.
+- `xxd -r`: Reverses a Hexdump into its original data.
+- `file`: Identifies file types based on their contents rather than their extensions.
+- Gzip: A compression format and utility.
+- Bzip2: Another compression format and utility.
+- TAR: An archive format used to package files together.
+- Standard Output: Understanding how commands can send their output to another destination.
+- Redirection (`>`): Saves command output into a file.
+- Temporary Directories: Using `mktemp -d` to create a unique working directory.
+
+One important lesson was that file extensions do not always identify the actual file format. Using `file` after each operation helped determine which tool to use next.
+
+---
+
+# المستوى 12 → 13 — التعامل مع Hexdump والملفات المضغوطة
+
+## هدف المستوى
+
+كلمة مرور المستوى التالي موجودة داخل الملف `data.txt`، وهو ملف يحتوي على تمثيل Hexdump لملف تم ضغطه عدة مرات باستخدام صيغ مختلفة.
+
+الهدف هو عكس تحويل Hexdump، والتعرف على كل صيغة ضغط، وفكها بالتتابع حتى نصل إلى كلمة المرور.
+
+### 1. تجهيز مجلد عمل مؤقت
+
+بدأت بفحص الملفات الموجودة في المجلد الرئيسي:
+
+```bash
+ls -la
+```
+
+كان الملف `data.txt` مملوكًا للمستخدم `bandit13` ويتبع المجموعة `bandit12`.
+
+حاولت إنشاء ملف جديد داخل المجلد الرئيسي، لكن ظهرت رسالة `Permission denied`.
+
+تحققت من صلاحيات المجلد:
+
+```bash
+ls -ld
+```
+
+كان المجلد مملوكًا للمستخدم `root`، ولم يكن لدى المستخدم الحالي صلاحية الكتابة فيه.
+
+انتقلت إلى `/tmp`:
+
+```bash
+cd /tmp
+```
+
+ثم أنشأت مجلدًا مؤقتًا:
+
+```bash
+mktemp -d
+```
+
+أنشأ الأمر المجلد التالي:
+
+```text
+/tmp/tmp.OzMysOnGSb
+```
+
+نسخت الملف الأصلي إليه:
+
+```bash
+cp ~/data.txt /tmp/tmp.OzMysOnGSb/
+```
+
+ثم دخلت إلى مجلد العمل:
+
+```bash
+cd /tmp/tmp.OzMysOnGSb
+```
+
+وبذلك أصبح بإمكاني العمل على نسخة من الملف دون تعديل الملف الأصلي.
+
+### 2. إعادة تحويل Hexdump
+
+تحققت من نوع الملف:
+
+```bash
+file data.txt
+```
+
+كانت النتيجة:
+
+```text
+data.txt: ASCII text
+```
+
+كان الملف يحتوي على تمثيل Hexdump وليس البيانات الثنائية الأصلية.
+
+استخدمت أداة `xxd` لعكس عملية التحويل:
+
+```bash
+xxd -r data.txt data.bin
+```
+
+- `xxd`: أداة لعرض وتحويل البيانات بصيغة Hexadecimal.
+- `-r`: تعكس عملية التحويل وتعيد البيانات من Hexdump إلى شكلها الثنائي الأصلي.
+- `data.txt`: الملف المصدر.
+- `data.bin`: الملف الناتج.
+
+تحققت من الملف الناتج:
+
+```bash
+file data.bin
+```
+
+أظهرت النتيجة أن الملف مضغوط باستخدام Gzip.
+
+### 3. طبقة Gzip الأولى
+
+حاولت في البداية تنفيذ:
+
+```bash
+gzip -d data.bin
+```
+
+لكن ظهر الخطأ:
+
+```text
+gzip: data.bin: unknown suffix -- ignored
+```
+
+استخدمت الخيار `-S` لتحديد الامتداد الموجود:
+
+```bash
+gzip -d -S .bin data.bin
+```
+
+- `-d`: فك الضغط.
+- `-S .bin`: تحديد اللاحقة المستخدمة في اسم الملف.
+
+ظهر الملف الناتج باسم `data`.
+
+تحققت من نوعه:
+
+```bash
+file data
+```
+
+وأظهرت النتيجة أنه مضغوط باستخدام Bzip2.
+
+### 4. طبقة Bzip2 الأولى
+
+حاولت أولًا استخدام الخيار `-S` مع Bzip2:
+
+```bash
+bzip2 -d -S . data
+```
+
+لكن Bzip2 لا يدعم هذا الخيار.
+
+استخدمت بدلًا منه:
+
+```bash
+bzip2 -dc data > data2
+```
+
+- `-d`: فك الضغط.
+- `-c`: إرسال البيانات الناتجة إلى Standard Output.
+- `>`: توجيه الناتج إلى ملف.
+- `data2`: اسم الملف الناتج.
+
+تحققت من نوع الملف الجديد:
+
+```bash
+file data2
+```
+
+وأظهرت النتيجة أنه مضغوط باستخدام Gzip.
+
+### 5. طبقة Gzip الثانية
+
+فككت الضغط وحفظت الناتج باسم جديد:
+
+```bash
+gzip -dc data2 > data3
+```
+
+ثم تحققت من نوعه:
+
+```bash
+file data3
+```
+
+كانت النتيجة:
+
+```text
+data3: POSIX tar archive (GNU)
+```
+
+وهنا ظهر نوع جديد من الملفات وهو TAR.
+
+### 6. أرشيف TAR الأول
+
+استخدمت الأمر التالي لاستخراج محتويات الأرشيف:
+
+```bash
+tar -xf data3
+```
+
+- `tar`: أداة التعامل مع الأرشيفات.
+- `-x`: استخراج محتويات الأرشيف.
+- `-f`: تحديد ملف الأرشيف.
+
+عرضت الملفات الموجودة:
+
+```bash
+ls -l
+```
+
+ظهر ملف جديد باسم:
+
+```text
+data5.bin
+```
+
+تحققت من نوعه:
+
+```bash
+file data5.bin
+```
+
+وكان أيضًا أرشيف TAR.
+
+### 7. أرشيف TAR الثاني
+
+استخرجت محتوياته:
+
+```bash
+tar -xf data5.bin
+```
+
+ثم استخدمت:
+
+```bash
+ls -lt
+```
+
+الخيار `-t` يرتب الملفات حسب وقت التعديل، ويعرض الملفات الأحدث أولًا.
+
+ظهر ملف جديد باسم:
+
+```text
+data6.bin
+```
+
+### 8. طبقة Bzip2 الثانية
+
+تحققت من نوع الملف:
+
+```bash
+file data6.bin
+```
+
+أظهرت النتيجة أنه مضغوط باستخدام Bzip2.
+
+فككت الضغط:
+
+```bash
+bzip2 -dc data6.bin > data7
+```
+
+ثم تحققت من الملف الناتج:
+
+```bash
+file data7
+```
+
+أظهرت النتيجة أنه أرشيف TAR آخر.
+
+### 9. أرشيف TAR الثالث
+
+استخرجت محتويات الأرشيف:
+
+```bash
+tar -xf data7
+```
+
+ثم عرضت الملفات:
+
+```bash
+ls -lt
+```
+
+ظهر ملف جديد باسم:
+
+```text
+data8.bin
+```
+
+### 10. طبقة Gzip الثالثة
+
+تحققت من الملف الجديد:
+
+```bash
+file data8.bin
+```
+
+أظهرت النتيجة أنه مضغوط باستخدام Gzip.
+
+فككت الضغط:
+
+```bash
+gzip -dc data8.bin > data9
+```
+
+ثم تحققت من الملف الناتج:
+
+```bash
+file data9
+```
+
+كانت النتيجة:
+
+```text
+data9: ASCII text
+```
+
+وهذا يعني أننا انتهينا من طبقات الضغط المتعددة.
+
+### 11. استخراج كلمة المرور
+
+أخيرًا عرضت محتويات الملف:
+
+```bash
+cat data9
+```
+
+ظهرت كلمة المرور المطلوبة للانتقال إلى المستوى التالي:
+
+```text
+qQYQiHOBPR8zR61qxYqX45quvihF2uzk
+```
+
+استخدمت كلمة المرور للاتصال بالمستخدم `bandit13`.
+
+### تسلسل عمليات التحويل وفك الضغط
+
+هذا التسلسل يلخص جميع العمليات التي نفذتها:
+
+- `data.txt`: ملف Hexdump — أعدت تحويله باستخدام `xxd -r`.
+- `data.bin`: ضغط Gzip — فككته باستخدام `gzip`.
+- `data`: ضغط Bzip2 — فككته باستخدام `bzip2`.
+- `data2`: ضغط Gzip — فككته باستخدام `gzip`.
+- `data3`: أرشيف TAR — استخرجته باستخدام `tar`.
+- `data5.bin`: أرشيف TAR — استخرجته باستخدام `tar`.
+- `data6.bin`: ضغط Bzip2 — فككته باستخدام `bzip2`.
+- `data7`: أرشيف TAR — استخرجته باستخدام `tar`.
+- `data8.bin`: ضغط Gzip — فككته باستخدام `gzip`.
+- `data9`: نص ASCII — عرضته باستخدام `cat`.
+
+### ماذا تعلمت؟
+
+ساعدني هذا التحدي على فهم مجموعة من المفاهيم المهمة في Linux:
+
+- Hexdump: تمثيل نصي للبيانات الثنائية.
+- Binary Files: ملفات تحتوي على بيانات لا تكون بالضرورة مقروءة كنص عادي.
+- `xxd -r`: إعادة تحويل Hexdump إلى البيانات الأصلية.
+- `file`: تحديد نوع الملف اعتمادًا على محتوياته وليس امتداده فقط.
+- Gzip: صيغة ضغط وأداة لفك الضغط.
+- Bzip2: صيغة ضغط أخرى وأداة لفك الضغط.
+- TAR: صيغة أرشفة تُستخدم لتجميع الملفات.
+- Standard Output: فهم كيفية إرسال مخرجات الأوامر إلى وجهة أخرى.
+- Redirection (`>`): حفظ مخرجات الأمر داخل ملف.
+- Temporary Directories: استخدام `mktemp -d` لإنشاء مجلد عمل مؤقت باسم فريد.
+
+ومن أهم الدروس التي تعلمتها أن امتداد الملف لا يحدد دائمًا نوعه الحقيقي. لذلك كان استخدام `file` بعد كل عملية خطوة أساسية لمعرفة الأداة المناسبة للمرحلة التالية.
