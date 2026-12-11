@@ -1,4 +1,4 @@
-# OverTheWire Bandit — Levels 0–10
+# OverTheWire Bandit — Levels 0–13
 
 ## Introduction
 
